@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#131921">
+    <meta name="description" content="Browse everyday finds in this locally powered Amazon storefront clone demo.">
+    <title>Amazon — Everyday finds, delivered</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="topbar">
+        <a class="brand" href="#" aria-label="Amazon home"><span class="brand-mark">amazon</span><span class="brand-smile">⌣</span></a>
+        <div class="delivery-note"><span class="pin-icon" aria-hidden="true">⌖</span><span><small>Delivering to</small><strong>Everywhere</strong></span></div>
+        <form class="search-form" id="search-form" role="search">
+          <label class="sr-only" for="search-input">Search products</label>
+          <select id="search-category" aria-label="Search category">
+            <option value="all">All</option>
+            <option value="Tech">Tech</option>
+            <option value="Home">Home</option>
+            <option value="Style">Style</option>
+            <option value="Kitchen">Kitchen</option>
+          </select>
+          <input id="search-input" type="search" placeholder="Search Amazon" autocomplete="off">
+          <button class="search-button" type="submit" aria-label="Search">⌕</button>
+        </form>
+        <button class="header-link account-link" id="account-button" type="button"><small>Hello, shopper</small><strong>Local demo</strong></button>
+        <button class="header-link orders-link" id="orders-button" type="button"><small>Returns</small><strong>&amp; Orders</strong></button>
+        <button class="cart-link" id="open-cart" type="button" aria-label="Open cart, 0 items"><span class="cart-icon" aria-hidden="true">🛒</span><span class="cart-count" id="cart-count">0</span><strong>Cart</strong></button>
+      </div>
+      <nav class="subnav" aria-label="Main navigation">
+        <button class="all-menu" type="button" id="all-menu">☰ <strong>All</strong></button>
+        <a href="#products">Today's picks</a>
+        <a href="#products" data-category-link="Home">Home</a>
+        <a href="#products" data-category-link="Tech">Tech</a>
+        <a href="#products" data-category-link="Style">Style</a>
+        <span class="nav-promo">A little something for every day</span>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">THE EVERYDAY EDIT</span>
+          <h1 id="hero-title">Good finds.<br>Good days.</h1>
+          <p>Fresh picks for the spaces you live in and the things you love.</p>
+          <a class="hero-button" href="#products">Explore the collection <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-sun"></span><span class="hero-shape hero-shape-one"></span><span class="hero-shape hero-shape-two"></span>
+          <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✦</span>
+          <div class="hero-card"><span>little joys</span><strong>BIG<br>SMILES</strong><small>START RIGHT HERE</small></div>
+        </div>
+        <div class="hero-footnote"><span>✦</span> Curated for you <span class="hero-divider"></span> Always something new</div>
+      </section>
+
+      <section class="benefits" aria-label="Shopping benefits">
+        <div><span class="benefit-icon">✧</span><span><strong>Thoughtful picks</strong><small>Everyday favorites, all in one place</small></span></div>
+        <div><span class="benefit-icon">↗</span><span><strong>Easy to explore</strong><small>Find your next favorite in a few clicks</small></span></div>
+        <div><span class="benefit-icon">♡</span><span><strong>Made for real life</strong><small>Useful things with a little extra joy</small></span></div>
+      </section>
+
+      <section class="catalog-section" id="products" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div><span class="eyebrow">A GOOD PLACE TO START</span><h2 id="catalog-title">Find your next favorite</h2></div>
+          <label class="sort-control" for="sort-select">Sort by
+            <select id="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="rating">Top rated</option>
+            </select>
+          </label>
+        </div>
+        <div class="category-row" id="category-row" aria-label="Filter by category">
+          <button type="button" class="category-chip is-active" data-category="all" aria-pressed="true">Everything</button>
+          <button type="button" class="category-chip" data-category="Tech" aria-pressed="false">Tech</button>
+          <button type="button" class="category-chip" data-category="Home" aria-pressed="false">Home</button>
+          <button type="button" class="category-chip" data-category="Style" aria-pressed="false">Style</button>
+          <button type="button" class="category-chip" data-category="Kitchen" aria-pressed="false">Kitchen</button>
+          <span class="result-count" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌕</span><h3>No finds just yet</h3><p>Try a different search or browse another category.</p>
+          <button type="button" class="text-button" id="clear-filters">Show everything</button>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div><span class="eyebrow">A NOTE FROM US</span><h2>Make room for good things.</h2><p>Take a peek at our latest everyday favorites.</p></div>
+        <a href="#products" class="newsletter-button">Browse the collection <span aria-hidden="true">→</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer"><a class="footer-brand" href="#">amazon<span>⌣</span></a><p>A little corner of the internet for everyday finds.</p><small>© 2026 Amazon · Storefront demo</small></footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
+      <div class="drawer-header"><div><span class="eyebrow">YOUR GOOD FINDS</span><h2 id="cart-title">Shopping cart</h2></div><button class="icon-button" id="close-cart" type="button" aria-label="Close cart">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span aria-hidden="true">♡</span><h3>Your cart is waiting</h3><p>When something catches your eye, it will show up here.</p><button class="primary-button" id="continue-shopping" type="button">Keep exploring</button></div>
+      <div class="cart-summary" id="cart-summary">
+        <div class="shipping-note" id="shipping-note"></div>
+        <div class="summary-line"><span>Subtotal</span><strong id="subtotal-value"></strong></div>
+        <div class="summary-line"><span>Estimated delivery</span><strong id="shipping-value"></strong></div>
+        <div class="summary-line"><span>Estimated tax</span><strong id="tax-value"></strong></div>
+        <div class="summary-line summary-total"><span>Estimated total</span><strong id="total-value"></strong></div>
+        <small class="demo-note">Totals are estimates for this local demo.</small>
+        <button class="primary-button checkout-button" id="checkout-button" type="button">Continue to checkout</button>
+        <button class="text-button clear-cart" id="clear-cart" type="button">Clear cart</button>
+      </div>
+    </aside>
+
+    <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+      <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close details">×</button>
+      <div id="detail-content"></div>
+    </dialog>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title">
+      <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close checkout">×</button>
+      <div class="checkout-content">
+        <span class="eyebrow">ONE LAST THING</span><h2 id="checkout-title">A few details</h2>
+        <p class="checkout-intro">This is a demo checkout. No payment will be collected and no order will be sent.</p>
+        <div class="checkout-order" id="checkout-order"></div>
+        <form id="checkout-form">
+          <label for="customer-name">Name</label><input id="customer-name" name="name" autocomplete="name" required>
+          <label for="customer-email">Email</label><input id="customer-email" name="email" type="email" autocomplete="email" required>
+          <label for="customer-address">Delivery address</label><textarea id="customer-address" name="address" rows="2" autocomplete="street-address" required></textarea>
+          <button class="primary-button checkout-button" type="submit">Place demo order</button>
+        </form>
+        <p class="privacy-note">Your details stay in this browser and are not submitted to a server.</p>
+      </div>
+    </dialog>
+
+    <dialog class="confirmation-dialog" id="confirmation-dialog" aria-labelledby="confirmation-title">
+      <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close confirmation">×</button>
+      <div class="confirmation-content"><span class="confirmation-mark">✓</span><span class="eyebrow">DEMO COMPLETE</span><h2 id="confirmation-title">Thanks for exploring!</h2><p id="confirmation-message">Your demo order is confirmed locally.</p><p class="demo-note">No payment was taken and no real order was placed.</p><button class="primary-button" id="done-button" type="button">Back to shopping</button></div>
+    </dialog>
+
+    <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+      <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Close message">×</button>
+      <div class="info-content"><span class="eyebrow">JUST SO YOU KNOW</span><h2 id="info-title">A local shopping demo</h2><p id="info-message">This storefront runs in your browser. Account, order history, and delivery services are not connected.</p><button class="primary-button" type="button" data-close-dialog>Got it</button></div>
+    </dialog>
+
+    <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
